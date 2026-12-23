@@ -364,14 +364,6 @@ window.PORTFOLIO = {
       ]
     },
     {
-      title: 'Financial Event Streaming', repo: 'Financial-Event-Streaming-Platform',
-      flow: [{ layer: 'src', name: 'Binance' }, { layer: 'bronze', name: 'WebSocket' }, { layer: 'silver', name: 'JSONL' }],
-      text: [
-        'Thu giá crypto trực tiếp từ API công khai của Binance, tự kết nối lại khi rớt mạng, lưu cả bản gốc lẫn bản đã phân tích. Bước tiếp theo là đưa vào Kafka hoặc Pulsar.',
-        'Collects live crypto prices from Binance’s public API, reconnects by itself, and keeps both the original and parsed records. Next step: Kafka or Pulsar.'
-      ]
-    },
-    {
       title: ['Phân tích phim bằng Linux', 'Movie data on the command line'], repo: 'DE_01',
       flow: [{ layer: 'src', name: 'CSV' }, { layer: 'silver', name: 'Shell' }, { layer: 'gold', name: ['Thống kê', 'Stats'] }],
       text: [
