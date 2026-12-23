@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trần Chí Tài, Data Engineer</title>
+<meta name="claude:search" content="Personal portfolio website of Trần Chí Tài, a Data Engineer in Ho Chi Minh City. Opens on a rotating 3D medallion data flow, then shows clickable, animated pipeline diagrams for batch, streaming and RAG projects, with experience, toolkit and contact details. Dark navy with bronze, silver and gold; Vietnamese and English.">
+<meta name="description" content="Portfolio Data Engineer: pipeline batch, streaming và dữ liệu cho AI Agent.">
+<meta name="theme-color" content="#0a1122">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1122'/%3E%3Cpath d='M7 8h18v4H7z' fill='%23dc9763'/%3E%3Cpath d='M7 14h18v4H7z' fill='%23c3d2ea'/%3E%3Cpath d='M7 20h18v4H7z' fill='%23f4d164'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/content.js" defer></script>
+<script src="js/pipelines.js" defer></script>
+<script src="js/flow3d.js" defer></script>
+</head>
+<!--
+  Chữ tiếng Việt nằm giữa hai thẻ, bản tiếng Anh nằm trong data-en của cùng thẻ đó. Sửa thì sửa cả hai.
+  Các pipeline, dự án nhỏ, kinh nghiệm và bộ công cụ nằm trong js/content.js.
+-->
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Đến nội dung</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Chí Tài</a>
+    <nav aria-label="Các phần trong trang" data-en-label="Page sections">
+      <a href="#work" data-en="Pipelines">Pipeline</a>
+      <a href="#more" data-en="Smaller builds">Dự án khác</a>
+      <a href="#about" data-en="About">Về mình</a>
+      <a href="#contact" data-en="Contact">Liên hệ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ" data-en-label="Language">
+      <button id="lang-vi" type="button" data-lang="0" aria-pressed="true">VI</button>
+      <button id="lang-en" type="button" data-lang="1" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="bar" id="bar"></div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="intro">
+      <h1 data-en="Taking raw data to dashboards and AI agents.">Đưa dữ liệu thô đến dashboard và AI Agent.</h1>
+      <p class="lead" data-en="I'm Trần Chí Tài, a Data Engineer in Ho Chi Minh City. I build batch and streaming pipelines, and I treat RAG as a data engineering problem too: an agent only answers well when its data is clean, correct and on time.">Mình là Trần Chí Tài, Data Engineer tại TP. Hồ Chí Minh. Mình xây pipeline batch và streaming, và xem RAG cũng là một bài toán data engineering: dữ liệu có sạch, đúng và kịp lúc thì agent mới trả lời tốt.</p>
+      <div class="go">
+        <a class="btn main" href="#work" data-en="See the pipelines">Xem các pipeline</a>
+        <a class="btn" href="https://github.com/Cita102" target="_blank" rel="noopener">GitHub Cita102</a>
+      </div>
+      <small data-en="BSc Computer Science, HCMC University of Technology (HCMUT), 2022–2026">Cử nhân Khoa học Máy tính, Đại học Bách khoa TP.HCM, 2022–2026</small>
+    </div>
+    <div class="stage">
+      <div class="view">
+        <canvas id="flow" tabindex="0" role="img" aria-label="Mô phỏng 3D: dữ liệu thô rơi qua ba lớp Bronze, Silver, Gold rồi đến Dashboard và AI Agent. Kéo hoặc dùng phím mũi tên để xoay." data-en-label="3D simulation: raw data falls through Bronze, Silver and Gold layers to a dashboard and an AI agent. Drag or use the arrow keys to rotate."></canvas>
+      </div>
+      <div class="ctl">
+        <button id="pause" type="button">Tạm dừng</button>
+        <button id="reset" type="button" data-en="Reset view">Góc ban đầu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-en="Four pipelines, from source to user">Bốn pipeline, từ nguồn đến người dùng</h2>
+      <p data-en="Select any step to see what it does and why I built it that way. Figures come from my own runs and evaluations.">Bấm vào từng bước để xem nó làm gì và vì sao mình chọn cách đó. Số liệu lấy từ các lần chạy và đánh giá thực tế của mình.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Lọc pipeline" data-en-label="Filter pipelines"></div>
+    <div class="key">
+      <span class="s-src" data-en="Source">Nguồn</span>
+      <span class="s-bronze" data-en="Raw data">Dữ liệu thô</span>
+      <span class="s-silver" data-en="Cleaned, enriched">Đã làm sạch, làm giàu</span>
+      <span class="s-gold" data-en="Ready to use">Sẵn sàng sử dụng</span>
+    </div>
+    <div id="projects"></div>
+  </div>
+</section>
+
+<section class="more" id="more">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-en="Smaller builds on GitHub">Các dự án nhỏ hơn trên GitHub</h2>
+      <p data-en="Where I practise one piece at a time: delivery guarantees, live ingestion, and working with data from the command line.">Nơi mình luyện từng mảnh ghép: đảm bảo không mất dữ liệu, thu thập trực tiếp và xử lý dữ liệu bằng dòng lệnh.</p>
+    </div>
+    <ul id="small"></ul>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2 data-en="RAG is data engineering too">RAG cũng là data engineering</h2>
+    <p class="lead" data-en="I'm heading for Data Engineering, with enough hands-on AI work to know what a model needs from its data. A warehouse and a RAG index go through the same steps. Only the consumer changes: a person reading a dashboard, or an AI agent answering a question.">Mình theo hướng Data Engineer đa nhiệm, đã làm AI đủ để hiểu mô hình cần gì ở dữ liệu. Data warehouse và RAG index đi qua cùng các bước, chỉ khác người dùng cuối: một người đọc dashboard, hoặc một AI Agent đang trả lời câu hỏi.</p>
+    <div class="twin" id="twin"></div>
+    <div class="cv">
+      <div><h3 data-en="Experience and education">Kinh nghiệm và học vấn</h3><ol id="xp"></ol></div>
+      <div><h3 data-en="Toolkit">Bộ công cụ</h3><div class="kit" id="kit"></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 data-en="I'm looking for a Data Engineer role">Mình đang tìm vị trí Data Engineer</h2>
+      <p data-en="If your team needs someone who can build pipelines and prepare data for AI, send me an email or give me a call.">Nếu team bạn cần người vừa xây được pipeline, vừa chuẩn bị được dữ liệu cho AI, hãy gửi email hoặc gọi cho mình.</p>
+    </div>
+    <div>
+      <ul>
+        <li><span>Email</span><a href="mailto:tranchitai105@gmail.com">tranchitai105@gmail.com</a><button type="button" data-copy="tranchitai105@gmail.com">Sao chép</button></li>
+        <li><span data-en="Phone">Điện thoại</span><a href="tel:+84938342302">+84 938 342 302</a><button type="button" data-copy="+84938342302">Sao chép</button></li>
+        <li><span>GitHub</span><a href="https://github.com/Cita102" target="_blank" rel="noopener">github.com/Cita102</a></li>
+        <li><span data-en="Location">Khu vực</span><strong data-en="Ho Chi Minh City, Vietnam">TP. Hồ Chí Minh</strong></li>
+      </ul>
+      <div class="status" id="copy-status" role="status"></div>
+    </div>
+    <footer>© 2026 Trần Chí Tài</footer>
+  </div>
+</section>
+</body>
+</html>
